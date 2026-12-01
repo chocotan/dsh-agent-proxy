@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Agent proxy">
+  <g fill="none" stroke="#4f6b8f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.5 15.5v-3.2a2.8 2.8 0 0 1 2.8-2.8h3.4a2.8 2.8 0 0 1 2.8 2.8v3.2"/>
+    <path d="M13.5 20.5v3.2a2.8 2.8 0 0 0 2.8 2.8h3.4a2.8 2.8 0 0 0 2.8-2.8v-3.2"/>
+  </g>
+  <rect x="10.4" y="14.2" width="15.2" height="7.6" rx="2.4" fill="#dbe6f3" stroke="#4f6b8f" stroke-width="2.2"/>
+  <circle cx="18" cy="18" r="2.1" fill="#4f6b8f"/>
+  <circle cx="28.6" cy="11" r="2.6" fill="#8fb3d9"/>
+  <circle cx="7.4" cy="25" r="2.6" fill="#8fb3d9"/>
+</svg>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Private local research and verification contain real session information.
+research/
+docs/verification/
+scripts/verification/
+__pycache__/
+*.pyc

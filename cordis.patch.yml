@@ -1,0 +1,13 @@
+# dsh-agent-proxy bundle layer.
+#
+# The single Host row below owns everything: it registers the `agent-proxy`
+# LLM provider route, publishes one agent-preset card per configured CLI agent,
+# and drives each external process (ACP or terminal transport).
+#
+# User overrides address the row by id `agent-proxy` from the profile patch.
+- insert:
+    - id: agent-proxy
+      name: dsh-agent-proxy
+      config:
+        provider: agent-proxy
+        debug: false

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent proxy",
+    "description": "Run external AI CLI agents (Codex, pi, …) as session types: pick one when starting a task and the session streams that agent's replies over ACP or a terminal subprocess.",
+    "detail": "docs/DETAIL.md"
+  }
+}

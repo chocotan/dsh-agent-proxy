@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent 代理",
+    "description": "把外部 AI CLI agent（Codex、pi 等）接入为会话类型：新建任务时选择类型，会话即通过 ACP 或终端子进程流式展示该 agent 的回复。",
+    "detail": "docs/DETAIL.md"
+  }
+}
