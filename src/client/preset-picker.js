@@ -56,6 +56,8 @@ export function presetChoices(roster, translate) {
  * `t` comes from the original settings.agentPreset locale namespace. Session
  * identity/blankness and recorded mode come from the slot's standard props.
  */
+const modeSelectionLocked = snapshot => snapshot?.blank === false || snapshot?.running === true
+
 export function createPresetPicker(React, AgentPicker, useT) {
   const { createElement: h, useState, useEffect, useRef, useCallback } = React
 
@@ -64,7 +66,8 @@ export function createPresetPicker(React, AgentPicker, useT) {
     // goal/permissions UI uses the same one-key invocation.
     const ui = useT()
     const projected = useProjection('agentPreset')
-    const session = useSession(snapshot => snapshot)
+    // Draft edits do not change whether the session's mode is selectable.
+    const locked = useSession(modeSelectionLocked)
     const [roster, setRoster] = useState(null)
     const [loading, setLoading] = useState(true)
     const [busy, setBusy] = useState(false)
@@ -116,7 +119,6 @@ export function createPresetPicker(React, AgentPicker, useT) {
       : available.has(defaultId) ? defaultId
       : available.has('standard') ? 'standard'
       : choices[0]?.typeId
-    const locked = session?.blank === false || session?.running === true
 
     const choose = async id => {
       if (busy || loading || locked || !sessionId || !available.has(id)) return

@@ -15,6 +15,10 @@ export function apply(ctx) {
   const useT = () => useTerminalI18n(React, ctx)
   const AgentPicker = createAgentPicker(React, createPortal, useT)
   const PresetPicker = createPresetPicker(React, AgentPicker, useT)
+  // Cordis creates a caller-bound face on access. Capture it once for this
+  // plugin lifetime; reading ctx.remote in render changes the picker's load
+  // dependency on every draft update and flashes its loading state.
+  const presetRemote = ctx.remote
   const terminals = createTerminalWorkspace(React, { Terminal, FitAddon, AgentPicker, cssText: __XTERM_CSS__ })
   registerTerminalActivity(ctx, React, StateDot)
   registerPiChildRecords(ctx, React)
@@ -25,6 +29,6 @@ export function apply(ctx) {
   }, () => null))
   ctx.slots.inject('conversation.hero.agentPreset', () => ctx.slots.register({
     name: 'conversation.hero.agentPreset', priority: -20, locale: 'settings.agentPreset',
-  }, props => React.createElement(PresetPicker, { ...props, remote: ctx.remote })))
+  }, props => React.createElement(PresetPicker, { ...props, remote: presetRemote })))
   return terminals.apply(ctx)
 }

@@ -7629,12 +7629,13 @@ function presetChoices(roster, translate) {
     };
   });
 }
+var modeSelectionLocked = (snapshot) => snapshot?.blank === false || snapshot?.running === true;
 function createPresetPicker(React2, AgentPicker, useT) {
   const { createElement: h, useState, useEffect, useRef, useCallback } = React2;
   return function PresetPicker({ remote, sessionId, useProjection, useSession, t }) {
     const ui = useT();
     const projected = useProjection("agentPreset");
-    const session = useSession((snapshot) => snapshot);
+    const locked = useSession(modeSelectionLocked);
     const [roster, setRoster] = useState(null);
     const [loading, setLoading] = useState(true);
     const [busy, setBusy] = useState(false);
@@ -7682,7 +7683,6 @@ function createPresetPicker(React2, AgentPicker, useT) {
     const selected = pending ?? committed ?? (typeof projected === "string" ? projected : void 0);
     const defaultId = roster?.presets?.find((entry) => entry?.isDefault)?.id;
     const displayValue = available.has(selected) ? selected : available.has(defaultId) ? defaultId : available.has("standard") ? "standard" : choices[0]?.typeId;
-    const locked = session?.blank === false || session?.running === true;
     const choose = async (id) => {
       if (busy || loading || locked || !sessionId || !available.has(id)) return;
       setBusy(true);
@@ -7894,6 +7894,7 @@ function apply(ctx) {
   const useT = () => useTerminalI18n(React, ctx);
   const AgentPicker = createAgentPicker(React, createPortal, useT);
   const PresetPicker = createPresetPicker(React, AgentPicker, useT);
+  const presetRemote = ctx.remote;
   const terminals = createTerminalWorkspace(React, { Terminal: import_xterm.Terminal, FitAddon: import_addon_fit.FitAddon, AgentPicker, cssText: `/**
  * Copyright (c) 2014 The xterm.js authors. All rights reserved.
  * Copyright (c) 2012-2013, Christopher Jeffrey (MIT License)
@@ -8123,7 +8124,7 @@ function apply(ctx) {
     name: "conversation.hero.agentPreset",
     priority: -20,
     locale: "settings.agentPreset"
-  }, (props) => React.createElement(PresetPicker, { ...props, remote: ctx.remote })));
+  }, (props) => React.createElement(PresetPicker, { ...props, remote: presetRemote })));
   return terminals.apply(ctx);
 }
 
